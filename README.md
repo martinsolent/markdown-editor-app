@@ -7,7 +7,7 @@
 
 A Markdown editor in a single web page. You write in a visual view with a toolbar, or switch to the Markdown source, then save your work as a Markdown file, a web page or a backup. There's a built-in Markdown guide and a 25-step tutorial for people who have never used Markdown.
 
-**[Open the app](https://martinsolent.github.io/markdown-editor-app/)** · **[About page and video](https://martinsolent.github.io/markdown-editor-app/about.html)**
+**[Open the app](https://martinsolent.github.io/markdown-editor-app/)** · **[Download index.html](#downloaded-on-your-own-computer-recommended)** · **[About page and video](https://martinsolent.github.io/markdown-editor-app/about.html)**
 
 ![The editor in the visual view, showing a heading, a list, a quote and a table](screenshots/visual-view.png)
 
@@ -51,7 +51,7 @@ YouTube and Vimeo videos play in a web page you export, once that page is online
 
 If you want to use pictures and videos from your own computer, download the app and run it from a folder.
 
-1. Download [index.html](https://raw.githubusercontent.com/martinsolent/markdown-editor-app/main/index.html) (right-click the link and choose **Save link as…**), or click the green **Code** button on this page and choose **Download ZIP**.
+1. Download just the app file: right-click **[index.html](https://raw.githubusercontent.com/martinsolent/markdown-editor-app/main/index.html)**, choose **Save link as…** (or **Download linked file** in Safari) and keep the name `index.html`. You can also open [index.html on GitHub](https://github.com/martinsolent/markdown-editor-app/blob/main/index.html) and click the **Download raw file** button (the downward arrow above the code). You don't need anything else from this repository.
 2. Make a folder for your work, for example `my-notes`, and put `index.html` in it.
 3. Inside that folder, make a folder called `images` (and `videos` if you need one) and put your pictures in it.
 4. Double-click `index.html` to open it in Chrome or Edge.
