@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Markdown Editor</title>
+  <meta name="description" content="A Markdown editor in a single web page, with a visual view, toolbar, Markdown guide and tutorial. Watch the video tour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-inset: #010409;
+      --border: #30363d;
+      --fg: #e6edf3;
+      --fg-muted: #9198a1;
+      --accent: #4493f8;
+      --btn-primary: #1f6feb;
+      --btn-primary-hover: #388bfd;
+      --focus: #58a6ff;
+      --radius: 6px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+    code, kbd { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
+    code { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; }
+
+    .skip {
+      position: absolute; left: 1rem; top: -3rem;
+      background: var(--btn-primary); color: #fff; padding: 0.5rem 0.9rem; border-radius: var(--radius);
+      text-decoration: none; z-index: 10;
+    }
+    .skip:focus { top: 1rem; }
+
+    header.site {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    header.site .wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding-top: 0.9rem; padding-bottom: 0.9rem;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; }
+    nav.top ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+    main { padding-top: 2.5rem; padding-bottom: 3rem; }
+
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+    h2 { font-size: 1.4rem; margin: 2.75rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+    .lede { font-size: 1.15rem; color: var(--fg-muted); max-width: 46rem; margin: 0 0 1.5rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 44px; padding: 0.5rem 1rem;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: #21262d; color: var(--fg); font: inherit; font-weight: 500;
+      text-decoration: none; white-space: nowrap;
+    }
+    .btn:hover { background: #30363d; border-color: #8b949e; text-decoration: none; }
+    .btn.primary { background: var(--btn-primary); border-color: rgba(240,246,252,0.1); color: #fff; }
+    .btn.primary:hover { background: var(--btn-primary-hover); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+    nav.top .btn { min-height: 36px; padding: 0.3rem 0.8rem; font-size: 0.95rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 2rem; }
+
+    figure.video { margin: 0; }
+    .video-frame {
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg-inset);
+      aspect-ratio: 16 / 9;
+    }
+    .video-frame video { display: block; width: 100%; height: 100%; }
+    figure.video figcaption { color: var(--fg-muted); font-size: 0.95rem; margin-top: 0.6rem; }
+
+    details.transcript {
+      margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-subtle);
+    }
+    details.transcript summary {
+      cursor: pointer; padding: 0.75rem 1rem; font-weight: 500; min-height: 44px; display: flex; align-items: center;
+    }
+    details.transcript[open] summary { border-bottom: 1px solid var(--border); }
+    details.transcript .body { padding: 0.25rem 1rem 0.75rem; }
+    details.transcript p { margin: 0.6rem 0; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+    .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-subtle); padding: 1rem 1.1rem; }
+    .card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--fg-muted); font-size: 0.97rem; }
+
+    .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .way { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+    .way.recommended { border-color: var(--btn-primary); }
+    .way h3 { margin: 0 0 0.5rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.75rem; font-weight: 500;
+      color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0.05rem 0.55rem;
+    }
+    .way p, .way li { color: var(--fg-muted); }
+    .way ul, .way ol { padding-left: 1.2rem; margin: 0.5rem 0 1rem; }
+    .way li { margin: 0.25rem 0; }
+
+    .shot { margin: 1rem 0 0; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+
+    footer.site { border-top: 1px solid var(--border); color: var(--fg-muted); font-size: 0.95rem; }
+    footer.site .wrap { padding-top: 1.25rem; padding-bottom: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    @media (max-width: 480px) {
+      .wrap { padding-left: 1rem; padding-right: 1rem; }
+      main { padding-top: 1.75rem; }
+      .actions .btn { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Markdown Editor</a>
+      <nav class="top" aria-label="Main">
+        <ul>
+          <li><a class="btn" href="index.html">Open the app</a></li>
+          <li><a class="btn" href="https://github.com/martinsolent/markdown-editor-app">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Markdown Editor</h1>
+    <p class="lede">Write in Markdown without learning the symbols first. Use the visual view and toolbar, check the source whenever you like, and save your work as a Markdown file or a finished web page.</p>
+
+    <div class="actions">
+      <a class="btn primary" href="index.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.85 3c.63 0 1.15.52 1.14 1.15v7.7c0 .63-.51 1.15-1.15 1.15H1.15C.52 13 0 12.48 0 11.84V4.15C0 3.52.52 3 1.15 3ZM9 11V5H7L5.5 7 4 5H2v6h2V8l1.5 1.92L7 8v3Zm2.99.5L14.5 8H13V5h-2v3H9.5Z"/></svg>
+        Open the app
+      </a>
+      <a class="btn" href="https://github.com/martinsolent/markdown-editor-app">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        View the code on GitHub
+      </a>
+      <a class="btn" href="index.html" download="index.html">Download index.html</a>
+    </div>
+
+    <section aria-labelledby="video-title">
+      <h2 id="video-title">Video tour</h2>
+      <figure class="video">
+        <div class="video-frame">
+          <video controls preload="metadata" playsinline poster="screenshots/promo-poster.jpg" aria-describedby="video-caption">
+            <source src="markdown-editor-promo.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="markdown-editor-promo.mp4">Download the video (MP4)</a> instead.
+          </video>
+        </div>
+        <figcaption id="video-caption">A 2½ minute narrated tour of the editor, from writing your first heading to saving a web page. The full narration is below.</figcaption>
+      </figure>
+      <details class="transcript">
+        <summary>Read the transcript</summary>
+        <div class="body">
+          <p>Meet Markdown Editor. A friendly way to write in Markdown, right in your browser. It's a single web page, so there's nothing to install.</p>
+          <p>You can write in the Visual view, just like a word processor. Click Markdown to see the plain text symbols behind your page, then click Visual to switch back.</p>
+          <p>Press New for a clean page. Type a line, then choose a heading size from the Paragraph dropdown, anywhere from Heading 1 down to Heading 6. Changed your mind? The Clear button turns it back into a plain paragraph.</p>
+          <p>Select a word and press B for bold, or I for italic. The list buttons give you bulleted and numbered lists.</p>
+          <p>The Insert menu adds everything else. A link needs the text to show and a web address. You can also add a code block, or a horizontal line to split your page into sections.</p>
+          <p>Next, press Choose folder, and pick the folder your page lives in. The editor finds the images inside it, and saves your work straight into that folder.</p>
+          <p>Now, Insert Image shows the pictures in your folder. Pick one, and write a short description for anyone who can't see it.</p>
+          <p>Need a picture? Open the guide to search Openverse for CC0 images, Wikimedia Commons, or Unsplash, each filtered to images you're free to use. Copy the image address, paste it in, and add a credit in the Credit box.</p>
+          <p>Or press Browse to pick a picture from anywhere on your computer. If it's outside your folder, one click copies it into the images folder, so your page will always find it.</p>
+          <p>Insert Video works with YouTube, Vimeo, or your own video files. In the Markdown file, a video stays a simple link.</p>
+          <p>When you're ready, name your file and choose how to save it. As Markdown, as a web page, or as a backup file you can restore on another computer with Open.</p>
+          <p>Here's the web page version. The video link has become a player, ready to share.</p>
+          <p>Prefer a lighter look? The theme button switches between dark and light.</p>
+          <p>The Markdown guide explains every symbol, from Heading 1 to Heading 6, with buttons to insert an example, or copy it.</p>
+          <p>And if you're new to Markdown, the Tutorial walks you through 25 steps to build your first page. Tick each step as you go, and the progress bar keeps track. Your ticks are remembered for next time.</p>
+          <p>Markdown Editor. Write simply, save your way, and share your pages with the world.</p>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <ul class="cards">
+        <li class="card"><h3>Two views</h3><p>Write in a visual view like a word processor, or switch to the Markdown source and edit the symbols directly.</p></li>
+        <li class="card"><h3>Toolbar and Insert menu</h3><p>Headings, bold, italic, lists, links, images, videos, quotes, code blocks and horizontal lines.</p></li>
+        <li class="card"><h3>Images you can reuse</h3><p>Search Openverse, Wikimedia Commons and Unsplash for pictures you're allowed to use, and add a credit line.</p></li>
+        <li class="card"><h3>Save your way</h3><p>Markdown (.md), a standalone web page (.html) with video players, or a backup (.json). Open reads them all back in.</p></li>
+        <li class="card"><h3>Work from a folder</h3><p>In Chrome and Edge, choose a folder to pick its images and save straight into it, with relative paths.</p></li>
+        <li class="card"><h3>Guide and tutorial</h3><p>Examples of every Markdown element with Insert and Copy buttons, and 25 steps for complete beginners.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="ways-title">
+      <h2 id="ways-title">Two ways to use it</h2>
+      <div class="ways">
+        <div class="way">
+          <h3>Online</h3>
+          <p>Open the app on GitHub Pages and start writing. Good for text, links, and images or videos that are already online.</p>
+          <a class="btn" href="index.html">Open the app</a>
+        </div>
+        <div class="way recommended">
+          <h3>On your computer <span class="badge">recommended</span></h3>
+          <p>Download <code>index.html</code> into a folder with an <code>images</code> folder beside it, open it in Chrome or Edge, and click <strong>Choose folder…</strong>.</p>
+          <ul>
+            <li>Pick pictures from your folder instead of typing paths.</li>
+            <li>Images are saved as relative paths, so the folder works wherever you move it.</li>
+            <li>Save writes straight into the folder.</li>
+            <li>Your own .mp4 videos play in the exported web page.</li>
+          </ul>
+          <p>YouTube videos in an exported page only play once that page is online. Opened from your computer, it shows a thumbnail that links to YouTube.</p>
+          <a class="btn" href="index.html" download="index.html">Download index.html</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/visual-view.png" alt="The editor in the visual view, showing a heading, a list, a quote and a table" width="2160" height="1350">
+      </figure>
+    </section>
+
+    <p style="margin-top:2.5rem">Full instructions, screenshots and browser notes are in the <a href="https://github.com/martinsolent/markdown-editor-app#readme">README on GitHub</a>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>Markdown Editor</span>
+      <a href="https://github.com/martinsolent/markdown-editor-app">github.com/martinsolent/markdown-editor-app</a>
+    </div>
+  </footer>
+</body>
+</html>
