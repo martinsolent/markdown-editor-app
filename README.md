@@ -1,4 +1,9 @@
-# Markdown Editor
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" alt="Markdown Editor" width="440">
+  </picture>
+</h1>
 
 A Markdown editor in a single web page. You write in a visual view with a toolbar, or switch to the Markdown source, then save your work as a Markdown file, a web page or a backup. There's a built-in Markdown guide and a 25-step tutorial for people who have never used Markdown.
 
